@@ -1,142 +1,102 @@
-# StudyHub 📚
+<div align="center">
+  <h1>📚 StudyHub</h1>
+  <p><b>A high-performance collaborative platform for students to share academic resources, notes, and discussions.</b></p>
 
-A full-stack collaborative academic platform built with **Spring Boot 3** (backend) and **Next.js 14** (frontend).
+  [![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+  [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)](https://spring.io/projects/spring-boot)
+  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+  [![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org/)
+</div>
+
+<br />
+
+StudyHub is designed to be the ultimate academic repository. Built with a robust full-stack architecture, it enforces strict quality control through academic validation logic, ensuring that shared resources are credible and highly relevant to the curriculum.
 
 ---
 
-## Architecture
+## ✨ Key Features
 
+### 🛡️ The Grade-Gate System
+A unique architectural security constraint. StudyHub actively blocks spam and low-quality posts by enforcing a strict academic rule: **Users can only share resources in modules they have validated with a grade strictly greater than 14/20.** Attempting to bypass this on the backend triggers a strict `403 Forbidden` response.
+
+### 📁 Dynamic Library
+A dedicated, visually distinct gallery specifically for file-based resources. Easily filter and download PDFs, cheat sheets, and images without scrolling through standard discussion posts.
+
+### 🔔 Smart Notifications
+Stay updated with real-time unread tracking. The dynamic bell icon alerts you immediately when someone comments on or likes your resources. 
+
+### 🏆 Gamified Leaderboard
+A built-in points-based ranking system designed to incentivize academic collaboration and highlight the most active and helpful contributors in the student body.
+
+### 👤 Unified Profiles
+A seamless, dynamic profile system. View a student's fully validated modules alongside their historical posts, ensuring credibility at a glance.
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend Architecture:**
+- **Framework:** Next.js 14 (App Router)
+- **Styling:** Tailwind CSS (Modern SaaS aesthetics, rounded-2xl tokens, dynamic shadows)
+- **Icons:** Lucide React
+- **Data Fetching:** Native Fetch API with aggressive caching control
+
+**Backend Architecture:**
+- **Framework:** Spring Boot 3
+- **Security:** Spring Security (Stateless CORS/CSRF protections)
+- **ORM/Data:** JPA / Hibernate / Lombok (Defensive null-safe entity mapping)
+- **Database:** SQLite (Lightweight, portable, idempotent initialization)
+
+---
+
+## 🚀 Installation & Setup
+
+Follow these steps to get StudyHub running locally on your machine.
+
+### 1. Clone the Repository
+```bash
+git clone <your-repository-url>
+cd StudyHub-Fixed
 ```
-StudyHub/
-├── backend/    ← Spring Boot 3 · Java 17 · Spring Data JPA · SQLite
-└── frontend/   ← Next.js 14 · TypeScript · Pure CSS
-```
 
----
-
-## Quick Start
-
-### Prerequisites
-
-| Tool | Version |
-|------|---------|
-| Java | 17+     |
-| Maven | 3.9+   |
-| Node.js | 18+  |
-| npm  | 9+      |
-
----
-
-### 1 · Backend
+### 2. Backend Setup
+Ensure you have JDK 17+ installed. The database is initialized automatically via an idempotent `data.sql` script.
 
 ```bash
 cd backend
-
-# Build and run
+# Make the Maven wrapper executable
+chmod +x mvnw 
+# Boot the backend server (runs on http://localhost:8080)
 ./mvnw spring-boot:run
-# (Windows: mvnw.cmd spring-boot:run)
 ```
 
-The first run will:
-- Auto-create `studyhub.db` in the **project root** (next to `backend/`)
-- Execute `schema.sql` to create tables
-- Execute `data.sql` to insert seed data
-
-API base: **http://localhost:8080/api**
-
-#### Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | /api/feed | All posts (newest first) |
-| GET | /api/feed/{id} | Single post |
-| GET | /api/feed?authorId=1 | Posts by author |
-| GET | /api/feed?moduleId=1 | Posts in a module |
-| POST | /api/feed/{id}/like | Increment likes |
-| GET | /api/modules | All modules |
-| GET | /api/modules/validated | Validated modules only |
-| GET | /api/modules/{id} | Single module |
-| GET | /api/users | All users |
-| GET | /api/users/top-contributors | Ordered by post count |
-
----
-
-### 2 · Frontend
+### 3. Frontend Setup
+Ensure you have Node.js 18+ installed.
 
 ```bash
 cd frontend
+# Install dependencies
 npm install
+# Start the development server (runs on http://localhost:3000)
 npm run dev
 ```
 
-App runs at **http://localhost:3000**
-
-The Next.js `next.config.js` rewrites `/api/backend/*` → `http://localhost:8080/api/*`  
-so you can call the backend from server components without CORS issues too.
-
 ---
 
-## Project Structure
+## ⚠️ Troubleshooting (The Nuclear Reset)
 
-### Backend (`/backend/src/main/java/com/studyhub/`)
+During development, if you encounter `MODULE_NOT_FOUND` errors on the Next.js frontend, or if you modify the JPA Entities and the SQLite schema falls out of sync, execute a **Nuclear Reset**:
 
-```
-StudyHubApplication.java   ← entry point
-WebConfig.java             ← CORS config (allows localhost:3000)
-entities/
-  User.java
-  Post.java
-  Module.java
-repositories/
-  UserRepository.java
-  PostRepository.java
-  ModuleRepository.java
-services/
-  PostService.java         ← DTOs + business logic
-  ModuleService.java
-controllers/
-  FeedController.java      ← /api/feed
-  UserController.java      ← /api/users + /api/modules
-```
+```bash
+# 1. Wipe the Backend Database to force a clean schema recreation
+cd backend && rm -f studyhub.db && ./mvnw spring-boot:run
 
-### Frontend (`/frontend/`)
-
-```
-app/
-  layout.tsx               ← app shell (Sidebar + Navbar + main)
-  page.tsx                 ← home (Feed + RightPanel)
-  globals.css              ← CSS variables, reset, typography
-components/
-  Sidebar.tsx              ← left navigation
-  Navbar.tsx               ← top bar (search + actions)
-  Feed.tsx                 ← post feed + PostCard
-  RightPanel.tsx           ← validated modules + top contributors
-styles/
-  sidebar.css
-  navbar.css
-  feed.css
-  card.css
-  rightpanel.css
-lib/
-  api.ts                   ← typed Fetch API service
-types/
-  index.ts                 ← TypeScript interfaces
+# 2. Wipe the Frontend Cache
+cd ../frontend && rm -rf .next && npm run dev
 ```
 
 ---
 
-## Database
-
-SQLite database file: `studyhub.db` (auto-created at project root on first run).
-
-**Tables:** `users` · `modules` · `posts`
-
-Seed data: 5 users, 5 modules, 5 posts — all inserted via `data.sql` using `INSERT OR IGNORE` (safe to re-run).
-
----
-
-## Extending
-
-- **Add a new entity:** create entity → repository → service → controller
-- **Add a new page:** create `app/my-page/page.tsx` and a matching CSS file in `styles/`
-- **Auth:** drop in Spring Security + JWT on the backend; add an auth provider on the frontend
+<div align="center">
+  <i>Built with strict validation logic and professional architecture for modern academic collaboration.</i>
+</div>
