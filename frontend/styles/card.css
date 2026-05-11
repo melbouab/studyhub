@@ -1,0 +1,260 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   StudyHub  ·  Post Card — Premium SaaS
+   ──────────────────────────────────────────────────────────────────────────── */
+
+.post-card {
+  background:       var(--clr-surface);
+  border-radius:    var(--radius-lg);
+  padding:          var(--space-lg);
+  box-shadow:       var(--shadow-sm);
+  transition:       box-shadow var(--transition), transform var(--transition);
+  display:          flex;
+  flex-direction:   column;
+  gap:              var(--space-md);
+}
+
+.post-card:hover {
+  box-shadow:       var(--shadow-md);
+  transform:        translateY(-1px);
+}
+
+/* ── Card top row (author + date) ─────────────────────────────────────────── */
+.post-card__header {
+  display:          flex;
+  align-items:      center;
+  justify-content:  space-between;
+  gap:              var(--space-sm);
+}
+
+.post-card__author {
+  display:          flex;
+  align-items:      center;
+  gap:              var(--space-sm);
+}
+
+.post-card__avatar {
+  width:            40px;
+  height:           40px;
+  border-radius:    50%;
+  object-fit:       cover;
+  border:           2px solid var(--clr-border);
+  flex-shrink:      0;
+}
+
+.post-card__avatar-placeholder {
+  width:            40px;
+  height:           40px;
+  border-radius:    50%;
+  background:       linear-gradient(135deg, var(--clr-primary-light), #dbeafe);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  font-size:        .82rem;
+  font-weight:      700;
+  color:            var(--clr-primary);
+  flex-shrink:      0;
+}
+
+.post-card__author-info {}
+
+.post-card__author-name {
+  font-size:        .9rem;
+  font-weight:      600;
+  line-height:      1.3;
+  color:            var(--clr-text);
+}
+
+.post-card__author-meta {
+  display:          flex;
+  align-items:      center;
+  gap:              6px;
+  font-size:        .78rem;
+  color:            var(--clr-text-muted);
+}
+
+.post-card__author-meta .dot { font-size: .5rem; line-height: 1; }
+
+.post-card__date {
+  font-size:        .75rem;
+  color:            var(--clr-text-muted);
+  white-space:      nowrap;
+}
+
+/* ── Body ───────────────────────────────────────────────────────────────────── */
+.post-card__body {}
+
+.post-card__title {
+  font-size:        1.1rem;
+  font-weight:      700;
+  color:            var(--clr-text);
+  margin-bottom:    6px;
+  line-height:      1.35;
+  letter-spacing:   -.01em;
+}
+
+.post-card__description {
+  font-size:        .9rem;
+  color:            var(--clr-text-secondary);
+  line-height:      1.7;
+  display:          -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow:         hidden;
+}
+
+/* ── File attachment — sleek file chip ───────────────────────────────────────── */
+.post-card__attachment {
+  display:          flex;
+  align-items:      center;
+  gap:              12px;
+  padding:          10px 14px;
+  background:       var(--clr-bg);
+  border-radius:    var(--radius-md);
+  cursor:           pointer;
+  transition:       background var(--transition), box-shadow var(--transition);
+  text-decoration:  none;
+}
+
+.post-card__attachment:hover {
+  background:       var(--clr-primary-light);
+  box-shadow:       var(--shadow-xs);
+}
+
+.post-card__file-icon {
+  width:            36px;
+  height:           36px;
+  border-radius:    var(--radius-sm);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  flex-shrink:      0;
+  position:         relative;
+}
+
+.post-card__file-icon--pdf {
+  background:       #fef2f2;
+}
+
+.post-card__file-icon--image {
+  background:       #eff6ff;
+}
+
+.post-card__file-icon--link {
+  background:       var(--clr-accent-light);
+}
+
+.post-card__file-type-label {
+  display:          none;
+}
+
+.post-card__file-svg { width: 18px; height: 18px; }
+
+.post-card__attachment-info { min-width: 0; flex: 1; }
+
+.post-card__attachment-name {
+  font-size:        .85rem;
+  font-weight:      600;
+  color:            var(--clr-text);
+  white-space:      nowrap;
+  overflow:         hidden;
+  text-overflow:    ellipsis;
+}
+
+.post-card__attachment-sub {
+  font-size:        .72rem;
+  color:            var(--clr-text-muted);
+  margin-top:       1px;
+}
+
+.post-card__attachment-arrow {
+  margin-left:      auto;
+  color:            var(--clr-text-muted);
+  flex-shrink:      0;
+  opacity:          0;
+  transition:       opacity var(--transition);
+}
+
+.post-card__attachment:hover .post-card__attachment-arrow {
+  opacity:          1;
+}
+
+/* ── Module tag ─────────────────────────────────────────────────────────────── */
+.post-card__module {
+  display:          inline-flex;
+  align-items:      center;
+  gap:              5px;
+  padding:          3px 10px;
+  background:       var(--clr-primary-light);
+  color:            var(--clr-primary);
+  border-radius:    var(--radius-full);
+  font-size:        .72rem;
+  font-weight:      600;
+  width:            fit-content;
+}
+
+/* ── Footer / actions ───────────────────────────────────────────────────────── */
+.post-card__footer {
+  display:          flex;
+  align-items:      center;
+  gap:              var(--space-xs);
+  padding-top:      var(--space-sm);
+  border-top:       1px solid var(--clr-border);
+}
+
+.post-card__action {
+  display:          flex;
+  align-items:      center;
+  gap:              5px;
+  padding:          6px 12px;
+  border-radius:    var(--radius-sm);
+  font-size:        .82rem;
+  font-weight:      500;
+  color:            var(--clr-text-muted);
+  background:       transparent;
+  border:           none;
+  cursor:           pointer;
+  transition:       background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.post-card__action:hover {
+  background:       var(--clr-bg);
+  color:            var(--clr-text-secondary);
+  transform:        scale(1.04);
+}
+
+.post-card__action--like:hover {
+  color:            var(--clr-danger);
+  background:       #fef2f2;
+}
+
+.post-card__action--like.liked {
+  color:            var(--clr-danger);
+}
+
+.post-card__action--like.liked:hover {
+  background:       #fef2f2;
+}
+
+.post-card__action--bookmark:hover {
+  color:            var(--clr-primary);
+  background:       var(--clr-primary-light);
+}
+
+.post-card__action--bookmark.saved {
+  color:            var(--clr-primary);
+}
+
+.post-card__action svg {
+  width:            16px;
+  height:           16px;
+}
+
+.post-card__action-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.post-card__spacer { flex: 1; }
+
+.post-card__action--bookmark {
+  margin-left:      auto;
+}

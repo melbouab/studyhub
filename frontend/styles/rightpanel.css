@@ -1,0 +1,270 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   StudyHub  ·  Right Panel — Premium SaaS
+   ──────────────────────────────────────────────────────────────────────────── */
+
+.right-panel {
+  width:            var(--right-panel-width);
+  flex-shrink:      0;
+  display:          flex;
+  flex-direction:   column;
+  gap:              var(--space-lg);
+  position:         sticky;
+  top:              var(--space-lg);
+  max-height:       calc(100vh - 96px);
+  overflow-y:       auto;
+}
+
+/* ── Widget card ────────────────────────────────────────────────────────────── */
+.rp-widget {
+  background:       var(--clr-surface);
+  border-radius:    var(--radius-lg);
+  overflow:         hidden;
+  box-shadow:       var(--shadow-sm);
+}
+
+.rp-widget__header {
+  display:          flex;
+  align-items:      center;
+  justify-content:  space-between;
+  padding:          var(--space-md) var(--space-md) var(--space-sm);
+}
+
+.rp-widget__title {
+  font-size:        .88rem;
+  font-weight:      700;
+  color:            var(--clr-text);
+  display:          flex;
+  align-items:      center;
+  gap:              7px;
+}
+
+.rp-widget__title-icon {
+  width:            20px;
+  height:           20px;
+  border-radius:    var(--radius-sm);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+}
+
+.rp-widget__title-icon--green { background: var(--clr-accent-light); }
+.rp-widget__title-icon--blue  { background: var(--clr-primary-light); }
+.rp-widget__title-icon svg    { width: 12px; height: 12px; }
+
+.rp-widget__see-all {
+  font-size:        .75rem;
+  color:            var(--clr-primary);
+  font-weight:      500;
+  cursor:           pointer;
+  transition:       opacity var(--transition);
+}
+
+.rp-widget__see-all:hover { opacity: .75; }
+
+/* ── Divider ────────────────────────────────────────────────────────────────── */
+.rp-widget__divider {
+  height:           1px;
+  background:       var(--clr-border);
+  margin:           0 var(--space-md);
+}
+
+/* ── Contributors list ──────────────────────────────────────────────────────── */
+.rp-contributors {
+  list-style:       none;
+  padding:          var(--space-xs) 0;
+}
+
+.rp-contributor-item {
+  display:          flex;
+  align-items:      center;
+  gap:              10px;
+  padding:          10px var(--space-md);
+  transition:       background var(--transition);
+  cursor:           pointer;
+  border-radius:    0;
+}
+
+.rp-contributor-item:hover { background: var(--clr-bg); }
+
+/* ── You row highlight ─────────────────────────────────────────────────────── */
+.rp-contributor-item--you {
+  background:       #f0f5ff;
+  border-left:      3px solid var(--clr-primary);
+  padding-left:     calc(var(--space-md) - 3px);
+}
+
+.rp-contributor-item--you:hover {
+  background:       #e8f0fe;
+}
+
+/* ── Rank badges ───────────────────────────────────────────────────────────── */
+.rp-contributor__rank {
+  width:            22px;
+  height:           22px;
+  border-radius:    50%;
+  font-size:        .68rem;
+  font-weight:      700;
+  color:            var(--clr-text-muted);
+  font-family:      var(--font-mono);
+  text-align:       center;
+  flex-shrink:      0;
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  background:       var(--clr-bg);
+}
+
+.rp-contributor__rank--gold {
+  color:            #b45309;
+  background:       #fef3c7;
+  box-shadow:       0 0 0 2px #fde68a;
+}
+
+.rp-contributor__rank--silver {
+  color:            #475569;
+  background:       #f1f5f9;
+  box-shadow:       0 0 0 2px #e2e8f0;
+}
+
+.rp-contributor__rank--bronze {
+  color:            #92400e;
+  background:       #fef3c7;
+  box-shadow:       0 0 0 2px #fde68a44;
+}
+
+.rp-contributor__avatar {
+  width:            32px;
+  height:           32px;
+  border-radius:    50%;
+  object-fit:       cover;
+  border:           2px solid var(--clr-border);
+  flex-shrink:      0;
+}
+
+.rp-contributor__avatar-placeholder {
+  width:            32px;
+  height:           32px;
+  border-radius:    50%;
+  background:       linear-gradient(135deg, var(--clr-primary-light), #dbeafe);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  font-size:        .68rem;
+  font-weight:      700;
+  color:            var(--clr-primary);
+  flex-shrink:      0;
+}
+
+.rp-contributor__info { flex: 1; min-width: 0; }
+
+.rp-contributor__name {
+  font-size:        .82rem;
+  font-weight:      600;
+  white-space:      nowrap;
+  overflow:         hidden;
+  text-overflow:    ellipsis;
+  color:            var(--clr-text);
+}
+
+.rp-contributor__role {
+  font-size:        .7rem;
+  color:            var(--clr-text-muted);
+}
+
+/* ── Module list ────────────────────────────────────────────────────────────── */
+.rp-module-list {
+  list-style:       none;
+  padding:          var(--space-xs) 0;
+}
+
+.rp-module-item {
+  display:          flex;
+  align-items:      flex-start;
+  gap:              var(--space-sm);
+  padding:          10px var(--space-md);
+  transition:       background var(--transition);
+  cursor:           pointer;
+}
+
+.rp-module-item:hover { background: var(--clr-bg); }
+
+.rp-module-item__icon {
+  width:            32px;
+  height:           32px;
+  border-radius:    var(--radius-sm);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  font-size:        .9rem;
+  flex-shrink:      0;
+  margin-top:       1px;
+}
+
+.rp-module-item__body { min-width: 0; flex: 1; }
+
+.rp-module-item__title {
+  font-size:        .82rem;
+  font-weight:      600;
+  color:            var(--clr-text);
+  white-space:      nowrap;
+  overflow:         hidden;
+  text-overflow:    ellipsis;
+  line-height:      1.4;
+}
+
+.rp-module-item__subject {
+  font-size:        .72rem;
+  color:            var(--clr-text-muted);
+  margin-top:       1px;
+}
+
+.rp-module-item__check {
+  flex-shrink:      0;
+  color:            var(--clr-accent);
+  margin-top:       4px;
+}
+
+.rp-module-item__check svg { width: 14px; height: 14px; }
+
+/* ── Subject colour bands ─────────────────────────────────────────────────── */
+.subject-math       { background: #ede9fe; }
+.subject-cs         { background: #dbeafe; }
+.subject-chemistry  { background: #fef3c7; }
+.subject-history    { background: #fce7f3; }
+.subject-physics    { background: #d1fae5; }
+.subject-default    { background: var(--clr-bg); }
+
+/* ── Search box ─────────────────────────────────────────────────────────────── */
+.rp-search { padding: var(--space-md); }
+
+.rp-search__input-wrap { position: relative; }
+
+.rp-search__icon {
+  position:         absolute;
+  left:             10px;
+  top:              50%;
+  transform:        translateY(-50%);
+  color:            var(--clr-text-muted);
+  pointer-events:   none;
+}
+
+.rp-search__icon svg { width: 15px; height: 15px; }
+
+.rp-search__input {
+  width:            100%;
+  padding:          9px 10px 9px 34px;
+  border:           1px solid var(--clr-border);
+  border-radius:    var(--radius-md);
+  background:       var(--clr-bg);
+  font-size:        .83rem;
+  color:            var(--clr-text);
+  transition:       border-color var(--transition), box-shadow var(--transition);
+}
+
+.rp-search__input:focus {
+  outline:          none;
+  border-color:     var(--clr-primary);
+  box-shadow:       0 0 0 3px rgba(79,110,247,.15);
+}
+
+.rp-search__input::placeholder { color: var(--clr-text-muted); }

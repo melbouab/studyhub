@@ -1,0 +1,125 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   StudyHub  ·  Navbar — Premium SaaS
+   ──────────────────────────────────────────────────────────────────────────── */
+
+.navbar {
+  height:           56px;
+  background:       var(--clr-surface);
+  border-bottom:    1px solid var(--clr-border);
+  display:          flex;
+  align-items:      center;
+  padding:          0 var(--space-lg);
+  gap:              var(--space-md);
+  position:         sticky;
+  top:              0;
+  z-index:          20;
+}
+
+/* ── Search ─────────────────────────────────────────────────────────────────── */
+.navbar__search {
+  flex:             1;
+  max-width:        440px;
+  position:         relative;
+}
+
+.navbar__search-icon {
+  position:         absolute;
+  left:             12px;
+  top:              50%;
+  transform:        translateY(-50%);
+  color:            var(--clr-text-muted);
+  pointer-events:   none;
+  display:          flex;
+}
+
+.navbar__search-icon svg { width: 15px; height: 15px; }
+
+.navbar__search-input {
+  width:            100%;
+  padding:          8px 14px 8px 36px;
+  border:           none;
+  border-radius:    var(--radius-full);
+  background:       var(--clr-bg);
+  font-size:        .86rem;
+  color:            var(--clr-text);
+  transition:       box-shadow var(--transition), background var(--transition);
+}
+
+.navbar__search-input:focus {
+  outline:          none;
+  box-shadow:       0 0 0 2px var(--clr-primary-light), 0 0 0 4px rgba(79,110,247,.1);
+  background:       var(--clr-surface);
+}
+
+.navbar__search-input::placeholder { color: var(--clr-text-muted); }
+
+.navbar__spacer { flex: 1; }
+
+/* ── Actions ────────────────────────────────────────────────────────────────── */
+.navbar__actions {
+  display:          flex;
+  align-items:      center;
+  gap:              var(--space-xs);
+}
+
+.navbar__icon-btn {
+  width:            34px;
+  height:           34px;
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  border-radius:    var(--radius-sm);
+  color:            var(--clr-text-secondary);
+  cursor:           pointer;
+  transition:       background var(--transition), color var(--transition);
+  position:         relative;
+  background:       none;
+  border:           none;
+}
+
+.navbar__icon-btn:hover {
+  background:       var(--clr-bg);
+  color:            var(--clr-text);
+}
+
+.navbar__icon-btn svg { width: 18px; height: 18px; }
+
+.navbar__icon-btn .notification-dot {
+  position:         absolute;
+  top:              7px;
+  right:            7px;
+  width:            7px;
+  height:           7px;
+  border-radius:    50%;
+  background:       var(--clr-danger);
+  border:           1.5px solid var(--clr-surface);
+}
+
+/* ── CTA button — gradient solid look ────────────────────────────────────────── */
+.navbar__cta {
+  display:          flex;
+  align-items:      center;
+  gap:              6px;
+  padding:          7px 16px;
+  background:       linear-gradient(135deg, var(--clr-primary) 0%, #818cf8 100%);
+  color:            #fff;
+  border-radius:    var(--radius-full);
+  font-size:        .84rem;
+  font-weight:      600;
+  cursor:           pointer;
+  transition:       transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  border:           none;
+  white-space:      nowrap;
+  box-shadow:       0 2px 8px rgba(79,110,247,.25);
+}
+
+.navbar__cta:hover {
+  transform:        translateY(-1px);
+  box-shadow:       0 4px 14px rgba(79,110,247,.35);
+}
+
+.navbar__cta:active {
+  transform:        translateY(0);
+}
+
+.navbar__cta svg { width: 14px; height: 14px; }

@@ -1,0 +1,8 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/(main)/messages/page": "app/(main)/messages/page.js",
+  "/(auth)/login/page": "app/(auth)/login/page.js",
+  "/(main)/page": "app/(main)/page.js",
+  "/(main)/profile/page": "app/(main)/profile/page.js",
+  "/(main)/profile/[id]/page": "app/(main)/profile/[id]/page.js"
+}

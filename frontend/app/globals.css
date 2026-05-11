@@ -1,0 +1,134 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   StudyHub  ·  Global Styles — Premium SaaS Design System
+   ──────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── Design Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  /* Brand */
+  --clr-primary:        #4f6ef7;
+  --clr-primary-light:  #eef1fe;
+  --clr-primary-hover:  #3a59e8;
+  --clr-accent:         #22d3a5;
+  --clr-accent-light:   #e6faf5;
+  --clr-danger:         #ef4444;
+
+  /* Neutral palette — refined Slate scale */
+  --clr-bg:             #f8f9fc;
+  --clr-surface:        #ffffff;
+  --clr-surface-alt:    #f9fafb;
+  --clr-border:         #e8eaef;
+  --clr-border-strong:  #d1d5db;
+
+  /* Text — clear hierarchy */
+  --clr-text:           #0f172a;
+  --clr-text-secondary: #475569;
+  --clr-text-muted:     #94a3b8;
+
+  /* Layout */
+  --sidebar-width:      220px;
+  --right-panel-width:  280px;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+
+  /* Radii — softer, more modern */
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+  --radius-full: 9999px;
+
+  /* Shadows — light, airy, no harsh edges */
+  --shadow-xs:  0 1px 2px rgba(0,0,0,.04);
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.03);
+  --shadow-md:  0 4px 12px rgba(0,0,0,.07);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,.09);
+  --shadow-xl:  0 12px 40px rgba(0,0,0,.12);
+
+  /* Typography */
+  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:  'DM Mono', 'Fira Code', monospace;
+
+  /* Transition */
+  --transition: 0.2s ease;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background:  var(--clr-bg);
+  color:       var(--clr-text);
+  line-height: 1.6;
+  -webkit-font-smoothing:  antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; }
+p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; }
+
+/* ── App Shell ─────────────────────────────────────────────────────────────── */
+.app-shell {
+  display:         flex;
+  min-height:      100vh;
+  width:           100%;
+  max-width:       1440px;
+  margin:          0 auto;
+}
+
+.app-main {
+  flex:         1;
+  display:      flex;
+  flex-direction: column;
+  min-width:    0;
+}
+
+.app-content {
+  flex:         1;
+  display:      flex;
+  gap:          var(--space-lg);
+  padding:      var(--space-lg);
+  align-items:  flex-start;
+}
+
+/* ── Utility ────────────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+.badge {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             4px;
+  padding:         2px 10px;
+  border-radius:   var(--radius-full);
+  font-size:       .7rem;
+  font-weight:     600;
+  letter-spacing:  .03em;
+  text-transform:  uppercase;
+}
+.badge--green { background: var(--clr-accent-light); color: #0e9070; }
+.badge--blue  { background: var(--clr-primary-light); color: var(--clr-primary); }
+.badge--gray  { background: #f1f2f4; color: var(--clr-text-secondary); }
+
+/* Scrollbar */
+::-webkit-scrollbar              { width: 5px; height: 5px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: var(--clr-border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover  { background: var(--clr-text-muted); }

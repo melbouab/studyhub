@@ -1,0 +1,188 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   StudyHub  ·  Feed — Premium SaaS
+   ──────────────────────────────────────────────────────────────────────────── */
+
+.feed {
+  flex:             1;
+  min-width:        0;
+  display:          flex;
+  flex-direction:   column;
+  gap:              var(--space-md);
+}
+
+/* ── Feed header ────────────────────────────────────────────────────────────── */
+.feed__header {
+  display:          flex;
+  align-items:      center;
+  justify-content:  space-between;
+  margin-bottom:    var(--space-xs);
+}
+
+.feed__title {
+  font-size:        1.15rem;
+  font-weight:      700;
+  color:            var(--clr-text);
+  letter-spacing:   -.01em;
+}
+
+.feed__filters {
+  display:          flex;
+  gap:              var(--space-xs);
+}
+
+.feed__filter-btn {
+  padding:          6px 14px;
+  border-radius:    var(--radius-full);
+  font-size:        .8rem;
+  font-weight:      500;
+  color:            var(--clr-text-secondary);
+  background:       var(--clr-surface);
+  border:           1px solid var(--clr-border);
+  transition:       all var(--transition);
+}
+
+.feed__filter-btn:hover {
+  border-color:     var(--clr-primary);
+  color:            var(--clr-primary);
+}
+
+.feed__filter-btn.active {
+  background:       var(--clr-primary);
+  border-color:     var(--clr-primary);
+  color:            #fff;
+}
+
+/* ── Create post CTA ────────────────────────────────────────────────────────── */
+.feed__compose {
+  background:       var(--clr-surface);
+  border-radius:    var(--radius-lg);
+  padding:          var(--space-md);
+  display:          flex;
+  align-items:      center;
+  gap:              var(--space-sm);
+  box-shadow:       var(--shadow-sm);
+}
+
+.feed__compose-avatar {
+  width:            40px;
+  height:           40px;
+  border-radius:    50%;
+  background:       linear-gradient(135deg, var(--clr-primary-light), #dbeafe);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  font-size:        .9rem;
+  font-weight:      700;
+  color:            var(--clr-primary);
+  flex-shrink:      0;
+}
+
+.feed__compose-input {
+  flex:             1;
+  padding:          10px var(--space-md);
+  border:           none;
+  border-radius:    var(--radius-full);
+  background:       var(--clr-bg);
+  font-size:        .88rem;
+  color:            var(--clr-text-secondary);
+  cursor:           text;
+  transition:       box-shadow var(--transition);
+}
+
+.feed__compose-input:hover {
+  box-shadow:       0 0 0 2px var(--clr-primary-light);
+}
+
+.feed__compose-actions {
+  display:          flex;
+  gap:              var(--space-xs);
+}
+
+.feed__compose-action {
+  display:          flex;
+  align-items:      center;
+  gap:              6px;
+  padding:          7px 12px;
+  border-radius:    var(--radius-sm);
+  font-size:        .8rem;
+  font-weight:      500;
+  color:            var(--clr-text-secondary);
+  border:           none;
+  background:       var(--clr-bg);
+  transition:       all var(--transition);
+}
+
+.feed__compose-action:hover {
+  background:       var(--clr-primary-light);
+  color:            var(--clr-primary);
+}
+
+.feed__compose-action svg { width: 15px; height: 15px; }
+
+/* ── Loading ────────────────────────────────────────────────────────────────── */
+.feed__skeleton {
+  display:          flex;
+  flex-direction:   column;
+  gap:              var(--space-md);
+}
+
+.skeleton-card {
+  background:       var(--clr-surface);
+  border-radius:    var(--radius-lg);
+  padding:          var(--space-lg);
+  box-shadow:       var(--shadow-xs);
+}
+
+.skeleton-line {
+  height:           12px;
+  background:       linear-gradient(90deg, #f0f2f8 25%, #e4e7f0 50%, #f0f2f8 75%);
+  background-size:  200% 100%;
+  border-radius:    var(--radius-full);
+  animation:        shimmer 1.6s infinite;
+}
+
+.skeleton-line--title { width: 60%; height: 16px; margin-bottom: 12px; }
+.skeleton-line--body  { width: 90%; margin-bottom: 8px; }
+.skeleton-line--body2 { width: 75%; margin-bottom: 8px; }
+.skeleton-line--meta  { width: 40%; height: 10px; margin-top: 12px; }
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Empty state ────────────────────────────────────────────────────────────── */
+.feed__empty {
+  text-align:       center;
+  padding:          var(--space-2xl) var(--space-lg);
+  background:       var(--clr-surface);
+  border:           2px dashed var(--clr-border);
+  border-radius:    var(--radius-lg);
+}
+
+.feed__empty-icon {
+  font-size:        2.5rem;
+  margin-bottom:    var(--space-sm);
+}
+
+.feed__empty h3 {
+  font-size:        1rem;
+  font-weight:      600;
+  margin-bottom:    4px;
+}
+
+.feed__empty p {
+  font-size:        .85rem;
+  color:            var(--clr-text-secondary);
+}
+
+/* ── Error state ────────────────────────────────────────────────────────────── */
+.feed__error {
+  background:       #fef2f2;
+  border:           1px solid #fecaca;
+  border-radius:    var(--radius-lg);
+  padding:          var(--space-lg);
+  text-align:       center;
+  color:            var(--clr-danger);
+  font-size:        .9rem;
+}
